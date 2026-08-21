@@ -1,0 +1,1642 @@
+@import "tailwindcss";
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #07090b;
+  color: #e8edf2;
+
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+
+/* =========================================================
+   ENGINEERING BACKGROUND
+========================================================= */
+
+.engineering-background {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(10, 35, 55, 0.22),
+      transparent 55%
+    ),
+    #07090b;
+
+  isolation: isolate;
+}
+
+
+/* =========================================================
+   BLUEPRINT GRID
+========================================================= */
+
+.blueprint-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(65, 125, 175, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(65, 125, 175, 0.045) 1px,
+      transparent 1px
+    );
+
+  background-size: 40px 40px;
+
+  opacity: 0.9;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 8%,
+      black 92%,
+      transparent 100%
+    );
+}
+
+
+/* =========================================================
+   ANIMATED BLUEPRINT LIGHT
+========================================================= */
+
+.blueprint-grid::before {
+  content: "";
+
+  position: absolute;
+
+  left: -20%;
+  top: 0;
+
+  width: 140%;
+  height: 2px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 20%,
+      rgba(60, 160, 230, 0.05) 35%,
+      rgba(80, 180, 245, 0.85) 50%,
+      rgba(60, 160, 230, 0.05) 65%,
+      transparent 80%,
+      transparent 100%
+    );
+
+  box-shadow:
+    0 0 8px rgba(70, 170, 240, 0.35),
+    0 0 25px rgba(70, 170, 240, 0.18);
+
+  animation: scannerMove 7s linear infinite;
+
+  z-index: 3;
+}
+
+
+/* =========================================================
+   MOVING SECOND LIGHT
+========================================================= */
+
+.blueprint-grid::after {
+  content: "";
+
+  position: absolute;
+
+  width: 9px;
+  height: 9px;
+
+  left: 16%;
+  top: 30%;
+
+  border-radius: 50%;
+
+  background: rgba(90, 190, 245, 0.95);
+
+  box-shadow:
+    0 0 7px rgba(80, 185, 245, 1),
+    0 0 18px rgba(80, 185, 245, 0.7),
+    0 0 35px rgba(80, 185, 245, 0.35);
+
+  animation: pointPulse 3s ease-in-out infinite;
+
+  z-index: 4;
+}
+
+
+/* =========================================================
+   ENGINEERING DRAWINGS
+========================================================= */
+
+.engineering-drawing {
+  position: absolute;
+
+  fill: none;
+
+  stroke:
+    rgba(65, 135, 195, 0.34);
+
+  stroke-width: 1.2;
+
+  opacity: 0.55;
+
+  vector-effect: non-scaling-stroke;
+
+  transform-origin: center;
+
+  filter:
+    drop-shadow(
+      0 0 4px rgba(60, 140, 205, 0.12)
+    );
+
+  will-change:
+    transform,
+    opacity;
+}
+
+
+/* =========================================================
+   MAIN BUILDING
+   SUPPORT BOTH CLASS NAMES
+========================================================= */
+
+.drawing-one,
+.building-drawing {
+  width: 760px;
+
+  right: -80px;
+  top: 180px;
+
+  opacity: 0.58;
+
+  animation:
+    buildingFloat 11s ease-in-out infinite,
+    drawingGlow 5s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   SECOND BUILDING
+========================================================= */
+
+.drawing-two,
+.building-two {
+  width: 520px;
+
+  left: -110px;
+  top: 610px;
+
+  opacity: 0.30;
+
+  animation:
+    buildingFloatTwo 14s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   HIGHWAY / STRUCTURAL ALIGNMENT
+========================================================= */
+
+.highway-drawing {
+  width: 700px;
+
+  right: -150px;
+  bottom: -90px;
+
+  opacity: 0.24;
+
+  animation:
+    highwayMove 18s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   MAIN BUILDING FLOAT
+========================================================= */
+
+@keyframes buildingFloat {
+
+  0% {
+    transform:
+      translate3d(0, 0, 0)
+      rotate(-2deg);
+  }
+
+  25% {
+    transform:
+      translate3d(-7px, -4px, 0)
+      rotate(-1.6deg);
+  }
+
+  50% {
+    transform:
+      translate3d(-18px, -10px, 0)
+      rotate(-0.8deg);
+  }
+
+  75% {
+    transform:
+      translate3d(-8px, -5px, 0)
+      rotate(-1.5deg);
+  }
+
+  100% {
+    transform:
+      translate3d(0, 0, 0)
+      rotate(-2deg);
+  }
+}
+
+
+/* =========================================================
+   SECOND BUILDING FLOAT
+========================================================= */
+
+@keyframes buildingFloatTwo {
+
+  0% {
+    transform:
+      translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform:
+      translate3d(25px, -12px, 0);
+  }
+
+  100% {
+    transform:
+      translate3d(0, 0, 0);
+  }
+}
+
+
+/* =========================================================
+   HIGHWAY MOVEMENT
+========================================================= */
+
+@keyframes highwayMove {
+
+  0% {
+    transform:
+      translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform:
+      translate3d(-30px, -5px, 0);
+  }
+
+  100% {
+    transform:
+      translate3d(0, 0, 0);
+  }
+}
+
+
+/* =========================================================
+   DRAWING GLOW
+========================================================= */
+
+@keyframes drawingGlow {
+
+  0%,
+  100% {
+    opacity: 0.46;
+  }
+
+  50% {
+    opacity: 0.68;
+  }
+}
+
+
+/* =========================================================
+   MOVING CAD SCANNER
+========================================================= */
+
+.engineering-background::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: -150px;
+
+  width: 100%;
+  height: 2px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(70, 165, 230, 0.08) 20%,
+      rgba(80, 185, 245, 0.75) 50%,
+      rgba(70, 165, 230, 0.08) 80%,
+      transparent
+    );
+
+  box-shadow:
+    0 0 8px rgba(70, 170, 240, 0.5),
+    0 0 25px rgba(70, 170, 240, 0.2);
+
+  z-index: 6;
+
+  animation:
+    scanningLine 8s linear infinite;
+}
+
+
+/* =========================================================
+   SCANNER ANIMATION
+========================================================= */
+
+@keyframes scanningLine {
+
+  0% {
+    transform:
+      translateY(0);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.3;
+  }
+
+  35% {
+    opacity: 0.7;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+
+  70% {
+    opacity: 0.55;
+  }
+
+  90% {
+    opacity: 0.2;
+  }
+
+  100% {
+    transform:
+      translateY(calc(100vh + 250px));
+    opacity: 0;
+  }
+}
+
+
+/* =========================================================
+   CAD CROSSHAIR
+========================================================= */
+
+.engineering-background::after {
+  content: "";
+
+  position: absolute;
+
+  width: 650px;
+  height: 650px;
+
+  right: -170px;
+  top: 145px;
+
+  border:
+    1px solid rgba(80, 155, 210, 0.25);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 49.7%,
+      rgba(80, 165, 220, 0.32) 50%,
+      transparent 50.3%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 49.7%,
+      rgba(80, 165, 220, 0.32) 50%,
+      transparent 50.3%
+    );
+
+  opacity: 0.20;
+
+  transform:
+    rotate(7deg);
+
+  animation:
+    crosshairMove 14s ease-in-out infinite;
+
+  z-index: 2;
+}
+
+
+@keyframes crosshairMove {
+
+  0% {
+    transform:
+      rotate(7deg)
+      translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform:
+      rotate(10deg)
+      translate3d(-22px, 14px, 0);
+  }
+
+  100% {
+    transform:
+      rotate(7deg)
+      translate3d(0, 0, 0);
+  }
+}
+
+
+/* =========================================================
+   ENGINEERING POINTS
+========================================================= */
+
+.engineering-point {
+  position: absolute;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(100, 195, 245, 0.95);
+
+  box-shadow:
+    0 0 7px rgba(80, 180, 245, 1),
+    0 0 18px rgba(80, 180, 245, 0.65),
+    0 0 35px rgba(80, 180, 245, 0.3);
+
+  animation:
+    pointPulse 3.2s ease-in-out infinite;
+
+  z-index: 7;
+}
+
+
+/* POINT POSITIONS */
+
+.point-one {
+  top: 30%;
+  right: 32%;
+}
+
+.point-two {
+  top: 55%;
+  left: 17%;
+
+  animation-delay: 1s;
+}
+
+.point-three {
+  top: 70%;
+  right: 18%;
+
+  animation-delay: 2s;
+}
+
+
+@keyframes pointPulse {
+
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.65);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+
+/* =========================================================
+   ENGINEERING LABELS
+========================================================= */
+
+.engineering-labels {
+  position: fixed;
+  inset: 0;
+
+  z-index: 4;
+
+  pointer-events: none;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 10px;
+
+  letter-spacing: 0.18em;
+
+  color:
+    rgba(105, 170, 220, 0.34);
+}
+
+
+.dimension,
+.drawing-label {
+  position: absolute;
+
+  white-space: nowrap;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   DIMENSIONS
+========================================================= */
+
+.dimension-1 {
+  top: 31%;
+  right: 10%;
+}
+
+.dimension-2 {
+  top: 62%;
+  left: 7%;
+}
+
+
+/* =========================================================
+   DRAWING LABELS
+========================================================= */
+
+.label-1 {
+  top: 23%;
+  right: 25%;
+}
+
+.label-2 {
+  top: 46%;
+  left: 8%;
+}
+
+.label-3 {
+  bottom: 17%;
+  right: 8%;
+}
+
+.label-4 {
+  top: 70%;
+  left: 20%;
+}
+
+
+/* =========================================================
+   CAD INFORMATION
+========================================================= */
+
+.engineering-labels::before {
+  content:
+    "PLAN   •   SECTION A-A   •   RCC   •   BIM";
+
+  position: absolute;
+
+  right: 70px;
+  top: 210px;
+
+  font-family:
+    "Courier New",
+    monospace;
+
+  font-size: 9px;
+
+  letter-spacing: 0.25em;
+
+  color:
+    rgba(100, 170, 220, 0.30);
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   CONSTRUCTION LINE
+========================================================= */
+
+.construction-line {
+  stroke-dasharray:
+    5 9;
+
+  stroke-dashoffset: 0;
+
+  opacity: 0.6;
+
+  animation:
+    constructionMove 3.5s linear infinite;
+}
+
+
+@keyframes constructionMove {
+
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+
+/* =========================================================
+   CONTENT MUST STAY ABOVE BACKGROUND
+========================================================= */
+
+main {
+  position: relative;
+  z-index: 10;
+}
+
+main > * {
+  position: relative;
+}
+
+header,
+nav {
+  position: relative;
+  z-index: 50;
+}
+
+
+/* =========================================================
+   HERO
+   Do NOT let CSS destroy the existing hero positioning
+========================================================= */
+
+main > section:first-child {
+  position: relative;
+  z-index: 10;
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.section {
+  width: 100%;
+  max-width: 1100px;
+
+  margin-left: auto;
+  margin-right: auto;
+
+  padding:
+    5.5rem 2rem;
+}
+
+
+/* =========================================================
+   SECTION TITLE
+========================================================= */
+
+.section-title {
+  font-size: 2rem;
+
+  line-height: 1.2;
+
+  font-weight: 600;
+
+  letter-spacing: -0.02em;
+
+  color: #f5f5f5;
+
+  margin-bottom: 2.5rem;
+}
+
+
+/* =========================================================
+   SECTION HEADER
+========================================================= */
+
+.section-header {
+  position: relative;
+}
+
+.section-header::before {
+  content: "";
+
+  position: absolute;
+
+  left: -2rem;
+  top: 0.8rem;
+
+  width: 1.25rem;
+  height: 1px;
+
+  background:
+    rgba(255, 255, 255, 0.18);
+}
+
+
+/* =========================================================
+   DIVIDER
+========================================================= */
+
+.section-divider {
+  border-top:
+    1px solid rgba(255, 255, 255, 0.08);
+
+  margin-bottom: 4rem;
+}
+
+
+/* =========================================================
+   MUTED TEXT
+========================================================= */
+
+.text-muted {
+  color: #9ca3af;
+}
+
+
+/* =========================================================
+   PROJECT IMAGE
+========================================================= */
+
+.project-image {
+  width: 100%;
+
+  max-width: 720px;
+
+  height: 280px;
+
+  object-fit: cover;
+
+  display: block;
+
+  margin:
+    0 auto;
+
+  border-radius: 10px;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.08);
+
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.project-image:hover {
+  transform:
+    scale(1.015);
+
+  border-color:
+    rgba(80, 165, 225, 0.30);
+}
+
+
+/* =========================================================
+   FADE IN
+========================================================= */
+
+.fade-in {
+  opacity: 0;
+
+  transform:
+    translateY(12px);
+
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+
+  will-change:
+    opacity,
+    transform;
+}
+
+.fade-in.visible {
+  opacity: 1;
+
+  transform:
+    translateY(0);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .drawing-one,
+  .building-drawing {
+    width: 620px;
+
+    right: -240px;
+    top: 260px;
+
+    opacity: 0.38;
+  }
+
+  .drawing-two,
+  .building-two {
+    width: 400px;
+
+    left: -190px;
+    top: 700px;
+
+    opacity: 0.20;
+  }
+
+  .highway-drawing {
+    width: 500px;
+
+    right: -230px;
+
+    opacity: 0.16;
+  }
+
+  .engineering-background::after {
+    width: 420px;
+    height: 420px;
+
+    right: -150px;
+    top: 220px;
+  }
+
+  .engineering-labels {
+    font-size: 8px;
+  }
+
+  .label-2,
+  .label-3,
+  .label-4,
+  .dimension-2 {
+    display: none;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .section {
+    padding:
+      4.5rem 1.25rem;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+  }
+
+  .drawing-one,
+  .building-drawing {
+    width: 470px;
+
+    right: -210px;
+    top: 300px;
+
+    opacity: 0.25;
+  }
+
+  .drawing-two,
+  .building-two {
+    width: 320px;
+
+    left: -170px;
+
+    opacity: 0.12;
+  }
+
+  .highway-drawing {
+    width: 400px;
+
+    right: -220px;
+
+    opacity: 0.10;
+  }
+
+  .engineering-background::after {
+    width: 330px;
+    height: 330px;
+
+    right: -130px;
+    top: 230px;
+
+    opacity: 0.12;
+  }
+
+  .engineering-background::before {
+    top: -100px;
+  }
+
+  .engineering-labels {
+    font-size: 7px;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .engineering-drawing,
+  .engineering-background::before,
+  .engineering-background::after,
+  .blueprint-grid::before,
+  .blueprint-grid::after,
+  .engineering-point,
+  .construction-line {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+/* =========================================================
+   PROFESSIONAL PORTFOLIO POLISH — V2
+   Keeps the existing engineering animations
+========================================================= */
+
+
+/* ---------------------------------------------------------
+   GLOBAL PREMIUM FINISH
+--------------------------------------------------------- */
+
+::selection {
+  background: rgba(70, 165, 230, 0.28);
+  color: #ffffff;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+
+/* ---------------------------------------------------------
+   NAVBAR
+--------------------------------------------------------- */
+
+header,
+nav {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 7, 9, 0.94),
+      rgba(5, 7, 9, 0.78)
+    );
+
+  border-bottom: 1px solid rgba(120, 170, 205, 0.10);
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+/* Navigation links */
+
+header a,
+nav a {
+  position: relative;
+
+  color: rgba(205, 215, 225, 0.72);
+
+  text-decoration: none;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+header a:hover,
+nav a:hover {
+  color: #ffffff;
+}
+
+
+/* Small engineering underline */
+
+header a::after,
+nav a::after {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  bottom: -7px;
+
+  width: 0;
+  height: 1px;
+
+  background: rgba(90, 185, 245, 0.85);
+
+  box-shadow:
+    0 0 8px rgba(70, 170, 240, 0.45);
+
+  transform: translateX(-50%);
+
+  transition:
+    width 0.25s ease;
+}
+
+header a:hover::after,
+nav a:hover::after {
+  width: 65%;
+}
+
+
+/* CV button */
+
+header a:last-child,
+nav a:last-child {
+  border: 1px solid rgba(150, 180, 205, 0.18);
+
+  border-radius: 9px;
+
+  padding: 8px 15px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.035),
+      rgba(255, 255, 255, 0.015)
+    );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+header a:last-child:hover,
+nav a:last-child:hover {
+  border-color: rgba(90, 180, 240, 0.45);
+
+  background:
+    rgba(60, 140, 190, 0.08);
+
+  box-shadow:
+    0 0 20px rgba(50, 150, 220, 0.08);
+
+  transform: translateY(-1px);
+}
+
+
+/* ---------------------------------------------------------
+   HERO DEPTH
+--------------------------------------------------------- */
+
+main > section:first-child {
+  isolation: isolate;
+}
+
+
+/* Soft spotlight behind hero */
+
+main > section:first-child::before {
+  content: "";
+
+  position: absolute;
+
+  width: 650px;
+  height: 650px;
+
+  left: 50%;
+  top: 40%;
+
+  transform: translate(-50%, -50%);
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(25, 85, 125, 0.12),
+      transparent 68%
+    );
+
+  pointer-events: none;
+
+  z-index: -1;
+}
+
+
+/* ---------------------------------------------------------
+   HERO TYPOGRAPHY
+--------------------------------------------------------- */
+
+main > section:first-child h1 {
+  letter-spacing: -0.045em;
+
+  font-weight: 650;
+
+  text-shadow:
+    0 0 35px rgba(255, 255, 255, 0.035);
+
+  animation:
+    heroTitleIn 0.9s cubic-bezier(.2,.8,.2,1) both;
+}
+
+
+main > section:first-child p {
+  color: rgba(185, 198, 210, 0.78);
+
+  max-width: 760px;
+
+  line-height: 1.85;
+
+  animation:
+    heroContentIn 1s 0.12s cubic-bezier(.2,.8,.2,1) both;
+}
+
+
+/* Small engineering eyebrow */
+
+main > section:first-child p:first-child {
+  color: rgba(120, 175, 210, 0.72);
+
+  letter-spacing: 0.17em;
+
+  font-size: 0.78rem;
+
+  font-weight: 500;
+}
+
+
+/* ---------------------------------------------------------
+   HERO ENTRANCE ANIMATION
+--------------------------------------------------------- */
+
+@keyframes heroTitleIn {
+
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+
+@keyframes heroContentIn {
+
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   PROFESSIONAL BUTTONS
+--------------------------------------------------------- */
+
+main button,
+main a[class*="button"],
+main a[class*="btn"] {
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 9px;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+
+main button::before,
+main a[class*="button"]::before,
+main a[class*="btn"]::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -120%;
+
+  width: 70%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,255,255,0.18),
+      transparent
+    );
+
+  transform: skewX(-20deg);
+
+  transition:
+    left 0.55s ease;
+}
+
+
+main button:hover::before,
+main a[class*="button"]:hover::before,
+main a[class*="btn"]:hover::before {
+  left: 140%;
+}
+
+
+main button:hover,
+main a[class*="button"]:hover,
+main a[class*="btn"]:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.28);
+}
+
+
+/* ---------------------------------------------------------
+   PROFILE IMAGE
+--------------------------------------------------------- */
+
+main img {
+  transition:
+    transform 0.45s cubic-bezier(.2,.8,.2,1),
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+}
+
+
+/* Profile image hover */
+
+main img:hover {
+  transform:
+    translateY(-5px)
+    scale(1.015);
+
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.38),
+    0 0 30px rgba(50, 145, 205, 0.08);
+}
+
+
+/* ---------------------------------------------------------
+   SECTIONS
+--------------------------------------------------------- */
+
+.section {
+  position: relative;
+}
+
+
+/* Section title refinement */
+
+.section-title {
+  font-weight: 600;
+
+  letter-spacing: -0.025em;
+
+  text-shadow:
+    0 0 20px rgba(255,255,255,0.025);
+}
+
+
+/* Engineering accent */
+
+.section-title::after {
+  content: "";
+
+  display: block;
+
+  width: 42px;
+  height: 2px;
+
+  margin-top: 14px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(75, 175, 235, 0.9),
+      transparent
+    );
+
+  box-shadow:
+    0 0 10px rgba(70, 170, 235, 0.18);
+}
+
+
+/* ---------------------------------------------------------
+   PROJECT IMAGES
+--------------------------------------------------------- */
+
+.project-image {
+  position: relative;
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.22);
+}
+
+
+.project-image:hover {
+  transform:
+    translateY(-5px)
+    scale(1.012);
+
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.35),
+    0 0 25px rgba(55, 150, 215, 0.08);
+}
+
+
+/* ---------------------------------------------------------
+   SUBTLE GLASS EFFECT
+--------------------------------------------------------- */
+
+.section > div,
+section > div {
+  --glass-border: rgba(150, 190, 215, 0.08);
+}
+
+
+/* ---------------------------------------------------------
+   SCROLLBAR
+--------------------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050708;
+}
+
+::-webkit-scrollbar-thumb {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(75, 150, 195, 0.45),
+      rgba(75, 150, 195, 0.16)
+    );
+
+  border-radius: 10px;
+
+  border: 2px solid #050708;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background:
+    rgba(85, 175, 225, 0.65);
+}
+
+
+/* ---------------------------------------------------------
+   MOBILE
+--------------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+  main > section:first-child h1 {
+    letter-spacing: -0.035em;
+  }
+
+  main > section:first-child p {
+    line-height: 1.7;
+  }
+
+  main > section:first-child::before {
+    width: 400px;
+    height: 400px;
+  }
+
+  header a::after,
+  nav a::after {
+    display: none;
+  }
+}
+
+
+/* ---------------------------------------------------------
+   ACCESSIBILITY
+--------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  main > section:first-child h1,
+  main > section:first-child p {
+    animation: none !important;
+  }
+
+  main img,
+  main button,
+  main a {
+    transition: none !important;
+  }
+}
+/* =========================================================
+   HERO — PROFESSIONAL ENTRANCE ANIMATION
+   Does NOT affect engineering background
+========================================================= */
+
+.hero-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: heroReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-delay-1 {
+  animation-delay: 0.10s;
+}
+
+.hero-delay-2 {
+  animation-delay: 0.20s;
+}
+
+.hero-delay-3 {
+  animation-delay: 0.30s;
+}
+
+.hero-delay-4 {
+  animation-delay: 0.42s;
+}
+
+.hero-delay-5 {
+  animation-delay: 0.54s;
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   HERO — PROFILE IMAGE
+========================================================= */
+
+.hero-reveal img {
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.5s ease;
+}
+
+.hero-reveal img:hover {
+  transform: scale(1.025);
+  filter: brightness(1.04);
+}
+
+
+/* =========================================================
+   HERO — BLUEPRINT FRAME
+========================================================= */
+
+.hero-reveal .rounded-xl {
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+
+/* =========================================================
+   HERO — PRIMARY BUTTON
+========================================================= */
+
+.hero-reveal a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================================
+   HERO — SUBTLE TECHNICAL LINE
+========================================================= */
+
+.hero-reveal span.bg-blue-400\/70 {
+  animation: engineeringLine 3.5s ease-in-out infinite;
+}
+
+@keyframes engineeringLine {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 0.95;
+  }
+}
+
+
+/* =========================================================
+   HERO — MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .hero-reveal {
+    transform: translateY(12px);
+  }
+
+  .hero-delay-1 {
+    animation-delay: 0.08s;
+  }
+
+  .hero-delay-2 {
+    animation-delay: 0.16s;
+  }
+
+  .hero-delay-3 {
+    animation-delay: 0.24s;
+  }
+
+  .hero-delay-4 {
+    animation-delay: 0.34s;
+  }
+
+  .hero-delay-5 {
+    animation-delay: 0.44s;
+  }
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-reveal,
+  .hero-reveal img,
+  .hero-reveal span.bg-blue-400\/70 {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hero-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
